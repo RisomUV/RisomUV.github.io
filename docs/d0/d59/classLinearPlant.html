@@ -1,0 +1,398 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Лабораторная работа №3 – ПИД-регулятор: Класс LinearPlant</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Лабораторная работа №3 – ПИД-регулятор<span id="projectnumber">&#160;ii02709</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и модели объекта управления</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Поиск',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('d0/d59/classLinearPlant.html','../../','d0/d7a/classLinearPlant-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс LinearPlant</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Линейная модель 1-го порядка: y(k+1) = a*y(k) + b*u(k) + c.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="../../d4/d22/plant_8h_source.html">plant.h</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:LinearPlant:</div>
+<div class="dyncontent">
+<div class="center"><!-- SVG 0 --></div>
+<center><span class="legend">[<a target="top" href="../../graph_legend.html">см. легенду</a>]</span></center></div>
+<div class="dynheader">
+Граф связей класса LinearPlant:</div>
+<div class="dyncontent">
+<div class="center"><!-- SVG 1 --></div>
+<center><span class="legend">[<a target="top" href="../../graph_legend.html">см. легенду</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a61520f74e425e1eef3a485d33a100c41" id="r_a61520f74e425e1eef3a485d33a100c41"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61520f74e425e1eef3a485d33a100c41">LinearPlant</a> (double <a class="el" href="#ac31117e0a730a7ab16aead1f1b59e4f0">a</a>, double <a class="el" href="#a01df19626cb8afb0f48efb3c4ea9bb3d">b</a>, double <a class="el" href="#a3458a178c0c7d374cb8d45657c5bb586">c</a>, double y0=0.0)</td></tr>
+<tr class="memitem:abe53749fd9fd04744c4f0955eda7eb49" id="r_abe53749fd9fd04744c4f0955eda7eb49"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe53749fd9fd04744c4f0955eda7eb49">reset</a> () override</td></tr>
+<tr class="memdesc:abe53749fd9fd04744c4f0955eda7eb49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сброс состояния модели.  <br /></td></tr>
+<tr class="memitem:a87f2d85733bfb85dea4d60db515491f9" id="r_a87f2d85733bfb85dea4d60db515491f9"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a87f2d85733bfb85dea4d60db515491f9">step</a> (double u) override</td></tr>
+<tr class="memdesc:a87f2d85733bfb85dea4d60db515491f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполнить один шаг модели с управляющим воздействием u.  <br /></td></tr>
+<tr class="memitem:ab30e6c662a0d1185b40ea41b24665942" id="r_ab30e6c662a0d1185b40ea41b24665942"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab30e6c662a0d1185b40ea41b24665942">y</a> () const override</td></tr>
+<tr class="memdesc:ab30e6c662a0d1185b40ea41b24665942"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текущее значение выхода.  <br /></td></tr>
+<tr class="inherit_header pub_methods_classIPlant"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classIPlant')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Открытые члены унаследованные от <a class="el" href="../../d9/da6/classIPlant.html">IPlant</a></td></tr>
+<tr class="memitem:afc66894de3cba426ac875c0069605424 inherit pub_methods_classIPlant" id="r_afc66894de3cba426ac875c0069605424"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d9/da6/classIPlant.html#afc66894de3cba426ac875c0069605424">~IPlant</a> ()=default</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:ac31117e0a730a7ab16aead1f1b59e4f0" id="r_ac31117e0a730a7ab16aead1f1b59e4f0"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac31117e0a730a7ab16aead1f1b59e4f0">a</a></td></tr>
+<tr class="memitem:a01df19626cb8afb0f48efb3c4ea9bb3d" id="r_a01df19626cb8afb0f48efb3c4ea9bb3d"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01df19626cb8afb0f48efb3c4ea9bb3d">b</a></td></tr>
+<tr class="memitem:a3458a178c0c7d374cb8d45657c5bb586" id="r_a3458a178c0c7d374cb8d45657c5bb586"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3458a178c0c7d374cb8d45657c5bb586">c</a></td></tr>
+<tr class="memitem:a2982f60e0595887a5f24a4a69237bc31" id="r_a2982f60e0595887a5f24a4a69237bc31"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2982f60e0595887a5f24a4a69237bc31">yk</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Линейная модель 1-го порядка: y(k+1) = a*y(k) + b*u(k) + c. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="../../d4/d22/plant_8h_source.html">plant.h</a> строка <a class="el" href="../../d4/d22/plant_8h_source.html#l00038">38</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a61520f74e425e1eef3a485d33a100c41" name="a61520f74e425e1eef3a485d33a100c41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61520f74e425e1eef3a485d33a100c41">&#9670;&#160;</a></span>LinearPlant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">LinearPlant::LinearPlant </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>y0</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="../../dc/db0/plant_8cpp_source.html">plant.cpp</a> строка <a class="el" href="../../dc/db0/plant_8cpp_source.html#l00009">9</a></p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="abe53749fd9fd04744c4f0955eda7eb49" name="abe53749fd9fd04744c4f0955eda7eb49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe53749fd9fd04744c4f0955eda7eb49">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void LinearPlant::reset </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Сброс состояния модели. </p>
+
+<p>Замещает <a class="el" href="../../d9/da6/classIPlant.html#acb7abe5532556e2cd3ee489dd21dfcaa">IPlant</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="../../dc/db0/plant_8cpp_source.html">plant.cpp</a> строка <a class="el" href="../../dc/db0/plant_8cpp_source.html#l00019">19</a></p>
+
+</div>
+</div>
+<a id="a87f2d85733bfb85dea4d60db515491f9" name="a87f2d85733bfb85dea4d60db515491f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87f2d85733bfb85dea4d60db515491f9">&#9670;&#160;</a></span>step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LinearPlant::step </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>u</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Выполнить один шаг модели с управляющим воздействием u. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">u</td><td>Управляющее воздействие. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Значение выхода y(k). </dd></dl>
+
+<p>Замещает <a class="el" href="../../d9/da6/classIPlant.html#a6dd0fb035389a266fdc235902e8480df">IPlant</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="../../dc/db0/plant_8cpp_source.html">plant.cpp</a> строка <a class="el" href="../../dc/db0/plant_8cpp_source.html#l00014">14</a></p>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><!-- SVG 2 --></div>
+</div>
+
+</div>
+</div>
+<a id="ab30e6c662a0d1185b40ea41b24665942" name="ab30e6c662a0d1185b40ea41b24665942"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab30e6c662a0d1185b40ea41b24665942">&#9670;&#160;</a></span>y()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LinearPlant::y </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текущее значение выхода. </p>
+
+<p>Замещает <a class="el" href="../../d9/da6/classIPlant.html#a53d6a02a576b8fb6d3f5f8cd803e0e2e">IPlant</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="../../d4/d22/plant_8h_source.html">plant.h</a> строка <a class="el" href="../../d4/d22/plant_8h_source.html#l00043">43</a></p>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><!-- SVG 3 --></div>
+</div>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="ac31117e0a730a7ab16aead1f1b59e4f0" name="ac31117e0a730a7ab16aead1f1b59e4f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac31117e0a730a7ab16aead1f1b59e4f0">&#9670;&#160;</a></span>a</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LinearPlant::a</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="../../d4/d22/plant_8h_source.html">plant.h</a> строка <a class="el" href="../../d4/d22/plant_8h_source.html#l00046">46</a></p>
+
+</div>
+</div>
+<a id="a01df19626cb8afb0f48efb3c4ea9bb3d" name="a01df19626cb8afb0f48efb3c4ea9bb3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01df19626cb8afb0f48efb3c4ea9bb3d">&#9670;&#160;</a></span>b</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LinearPlant::b</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="../../d4/d22/plant_8h_source.html">plant.h</a> строка <a class="el" href="../../d4/d22/plant_8h_source.html#l00047">47</a></p>
+
+</div>
+</div>
+<a id="a3458a178c0c7d374cb8d45657c5bb586" name="a3458a178c0c7d374cb8d45657c5bb586"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3458a178c0c7d374cb8d45657c5bb586">&#9670;&#160;</a></span>c</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LinearPlant::c</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="../../d4/d22/plant_8h_source.html">plant.h</a> строка <a class="el" href="../../d4/d22/plant_8h_source.html#l00048">48</a></p>
+
+</div>
+</div>
+<a id="a2982f60e0595887a5f24a4a69237bc31" name="a2982f60e0595887a5f24a4a69237bc31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2982f60e0595887a5f24a4a69237bc31">&#9670;&#160;</a></span>yk</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LinearPlant::yk</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="../../d4/d22/plant_8h_source.html">plant.h</a> строка <a class="el" href="../../d4/d22/plant_8h_source.html#l00049">49</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>src/<a class="el" href="../../d4/d22/plant_8h_source.html">plant.h</a></li>
+<li>src/<a class="el" href="../../dc/db0/plant_8cpp_source.html">plant.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="../../d0/d59/classLinearPlant.html">LinearPlant</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

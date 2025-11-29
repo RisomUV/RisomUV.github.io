@@ -1,0 +1,13 @@
+digraph "IPlant"
+{
+ // INTERACTIVE_SVG=YES
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  Node1 [id="Node000001",label="IPlant",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Абстрактный интерфейс дискретной модели объекта."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="LinearPlant",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$d0/d59/classLinearPlant.html",tooltip="Линейная модель 1-го порядка: y(k+1) = a*y(k) + b*u(k) + c."];
+  Node1 -> Node3 [id="edge2_Node000001_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="NonlinearPlant",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$d1/d88/classNonlinearPlant.html",tooltip="Нелинейная модель с простым насыщением входа: y(k+1) = a*y(k) + b * (u / (1 + alpha * |u|)) + c."];
+}

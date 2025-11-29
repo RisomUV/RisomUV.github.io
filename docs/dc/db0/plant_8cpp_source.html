@@ -1,0 +1,167 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Лабораторная работа №3 – ПИД-регулятор: Исходный файл src/plant.cpp</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Лабораторная работа №3 – ПИД-регулятор<span id="projectnumber">&#160;ii02709</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и модели объекта управления</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Поиск',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('dc/db0/plant_8cpp_source.html','../../',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">plant.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="../../dc/db0/plant_8cpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="../../d4/d22/plant_8h.html">plant.h</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="foldopen" id="foldopen00009" data-start="{" data-end="}">
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="../../d0/d59/classLinearPlant.html#a61520f74e425e1eef3a485d33a100c41">    9</a></span><a class="code hl_function" href="../../d0/d59/classLinearPlant.html#a61520f74e425e1eef3a485d33a100c41">LinearPlant::LinearPlant</a>(<span class="keywordtype">double</span> a_, <span class="keywordtype">double</span> b_, <span class="keywordtype">double</span> c_, <span class="keywordtype">double</span> y0)</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>    : <a class="code hl_variable" href="../../d0/d59/classLinearPlant.html#ac31117e0a730a7ab16aead1f1b59e4f0">a</a>(a_), <a class="code hl_variable" href="../../d0/d59/classLinearPlant.html#a01df19626cb8afb0f48efb3c4ea9bb3d">b</a>(b_), <a class="code hl_variable" href="../../d0/d59/classLinearPlant.html#a3458a178c0c7d374cb8d45657c5bb586">c</a>(c_), <a class="code hl_variable" href="../../d0/d59/classLinearPlant.html#a2982f60e0595887a5f24a4a69237bc31">yk</a>(y0)</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>{</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>}</div>
+</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="foldopen" id="foldopen00014" data-start="{" data-end="}">
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="../../d0/d59/classLinearPlant.html#a87f2d85733bfb85dea4d60db515491f9">   14</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="../../d0/d59/classLinearPlant.html#a87f2d85733bfb85dea4d60db515491f9">LinearPlant::step</a>(<span class="keywordtype">double</span> u) {</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <a class="code hl_variable" href="../../d0/d59/classLinearPlant.html#a2982f60e0595887a5f24a4a69237bc31">yk</a> = <a class="code hl_variable" href="../../d0/d59/classLinearPlant.html#ac31117e0a730a7ab16aead1f1b59e4f0">a</a> * <a class="code hl_variable" href="../../d0/d59/classLinearPlant.html#a2982f60e0595887a5f24a4a69237bc31">yk</a> + <a class="code hl_variable" href="../../d0/d59/classLinearPlant.html#a01df19626cb8afb0f48efb3c4ea9bb3d">b</a> * u + <a class="code hl_variable" href="../../d0/d59/classLinearPlant.html#a3458a178c0c7d374cb8d45657c5bb586">c</a>;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="../../d0/d59/classLinearPlant.html#a2982f60e0595887a5f24a4a69237bc31">yk</a>;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>}</div>
+</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="foldopen" id="foldopen00019" data-start="{" data-end="}">
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="../../d0/d59/classLinearPlant.html#abe53749fd9fd04744c4f0955eda7eb49">   19</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d0/d59/classLinearPlant.html#abe53749fd9fd04744c4f0955eda7eb49">LinearPlant::reset</a>() {</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <a class="code hl_variable" href="../../d0/d59/classLinearPlant.html#a2982f60e0595887a5f24a4a69237bc31">yk</a> = 0.0;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>}</div>
+</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="}">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="../../d1/d88/classNonlinearPlant.html#a2508c17912e23319eef2d8e573b29e14">   23</a></span><a class="code hl_function" href="../../d1/d88/classNonlinearPlant.html#a2508c17912e23319eef2d8e573b29e14">NonlinearPlant::NonlinearPlant</a>(<span class="keywordtype">double</span> a_, <span class="keywordtype">double</span> b_, <span class="keywordtype">double</span> c_, <span class="keywordtype">double</span> alpha_, <span class="keywordtype">double</span> y0)</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    : <a class="code hl_variable" href="../../d1/d88/classNonlinearPlant.html#ae853d45ce00e99eb4654a636b3c7f4c6">a</a>(a_), <a class="code hl_variable" href="../../d1/d88/classNonlinearPlant.html#a720d0b58cbc987d90a057989113858ab">b</a>(b_), <a class="code hl_variable" href="../../d1/d88/classNonlinearPlant.html#abae49e2ca5d0626d181bbe09a040709f">c</a>(c_), <a class="code hl_variable" href="../../d1/d88/classNonlinearPlant.html#aa52a408abfa9e1836a64cc853e353651">alpha</a>(alpha_), <a class="code hl_variable" href="../../d1/d88/classNonlinearPlant.html#aa6640e1f1e64cc6c2df3b7da13f322e9">yk</a>(y0)</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>{</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>}</div>
+</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="foldopen" id="foldopen00028" data-start="{" data-end="}">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="../../d1/d88/classNonlinearPlant.html#aff3c0e60a77e75ea4dd4e1011d1fa636">   28</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="../../d1/d88/classNonlinearPlant.html#aff3c0e60a77e75ea4dd4e1011d1fa636">NonlinearPlant::step</a>(<span class="keywordtype">double</span> u) {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordtype">double</span> u_eff = u / (1.0 + <a class="code hl_variable" href="../../d1/d88/classNonlinearPlant.html#aa52a408abfa9e1836a64cc853e353651">alpha</a> * std::fabs(u));</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <a class="code hl_variable" href="../../d1/d88/classNonlinearPlant.html#aa6640e1f1e64cc6c2df3b7da13f322e9">yk</a> = <a class="code hl_variable" href="../../d1/d88/classNonlinearPlant.html#ae853d45ce00e99eb4654a636b3c7f4c6">a</a> * <a class="code hl_variable" href="../../d1/d88/classNonlinearPlant.html#aa6640e1f1e64cc6c2df3b7da13f322e9">yk</a> + <a class="code hl_variable" href="../../d1/d88/classNonlinearPlant.html#a720d0b58cbc987d90a057989113858ab">b</a> * u_eff + <a class="code hl_variable" href="../../d1/d88/classNonlinearPlant.html#abae49e2ca5d0626d181bbe09a040709f">c</a>;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="../../d1/d88/classNonlinearPlant.html#aa6640e1f1e64cc6c2df3b7da13f322e9">yk</a>;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>}</div>
+</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="foldopen" id="foldopen00034" data-start="{" data-end="}">
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="../../d1/d88/classNonlinearPlant.html#ab22713e76bbea0dc8814eeab13b30d57">   34</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/d88/classNonlinearPlant.html#ab22713e76bbea0dc8814eeab13b30d57">NonlinearPlant::reset</a>() {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <a class="code hl_variable" href="../../d1/d88/classNonlinearPlant.html#aa6640e1f1e64cc6c2df3b7da13f322e9">yk</a> = 0.0;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>}</div>
+</div>
+<div class="ttc" id="aclassLinearPlant_html_a01df19626cb8afb0f48efb3c4ea9bb3d"><div class="ttname"><a href="../../d0/d59/classLinearPlant.html#a01df19626cb8afb0f48efb3c4ea9bb3d">LinearPlant::b</a></div><div class="ttdeci">double b</div><div class="ttdef"><b>Определения</b> <a href="../../d4/d22/plant_8h_source.html#l00047">plant.h:47</a></div></div>
+<div class="ttc" id="aclassLinearPlant_html_a2982f60e0595887a5f24a4a69237bc31"><div class="ttname"><a href="../../d0/d59/classLinearPlant.html#a2982f60e0595887a5f24a4a69237bc31">LinearPlant::yk</a></div><div class="ttdeci">double yk</div><div class="ttdef"><b>Определения</b> <a href="../../d4/d22/plant_8h_source.html#l00049">plant.h:49</a></div></div>
+<div class="ttc" id="aclassLinearPlant_html_a3458a178c0c7d374cb8d45657c5bb586"><div class="ttname"><a href="../../d0/d59/classLinearPlant.html#a3458a178c0c7d374cb8d45657c5bb586">LinearPlant::c</a></div><div class="ttdeci">double c</div><div class="ttdef"><b>Определения</b> <a href="../../d4/d22/plant_8h_source.html#l00048">plant.h:48</a></div></div>
+<div class="ttc" id="aclassLinearPlant_html_a61520f74e425e1eef3a485d33a100c41"><div class="ttname"><a href="../../d0/d59/classLinearPlant.html#a61520f74e425e1eef3a485d33a100c41">LinearPlant::LinearPlant</a></div><div class="ttdeci">LinearPlant(double a, double b, double c, double y0=0.0)</div><div class="ttdef"><b>Определения</b> <a href="#l00009">plant.cpp:9</a></div></div>
+<div class="ttc" id="aclassLinearPlant_html_a87f2d85733bfb85dea4d60db515491f9"><div class="ttname"><a href="../../d0/d59/classLinearPlant.html#a87f2d85733bfb85dea4d60db515491f9">LinearPlant::step</a></div><div class="ttdeci">double step(double u) override</div><div class="ttdoc">Выполнить один шаг модели с управляющим воздействием u.</div><div class="ttdef"><b>Определения</b> <a href="#l00014">plant.cpp:14</a></div></div>
+<div class="ttc" id="aclassLinearPlant_html_abe53749fd9fd04744c4f0955eda7eb49"><div class="ttname"><a href="../../d0/d59/classLinearPlant.html#abe53749fd9fd04744c4f0955eda7eb49">LinearPlant::reset</a></div><div class="ttdeci">void reset() override</div><div class="ttdoc">Сброс состояния модели.</div><div class="ttdef"><b>Определения</b> <a href="#l00019">plant.cpp:19</a></div></div>
+<div class="ttc" id="aclassLinearPlant_html_ac31117e0a730a7ab16aead1f1b59e4f0"><div class="ttname"><a href="../../d0/d59/classLinearPlant.html#ac31117e0a730a7ab16aead1f1b59e4f0">LinearPlant::a</a></div><div class="ttdeci">double a</div><div class="ttdef"><b>Определения</b> <a href="../../d4/d22/plant_8h_source.html#l00046">plant.h:46</a></div></div>
+<div class="ttc" id="aclassNonlinearPlant_html_a2508c17912e23319eef2d8e573b29e14"><div class="ttname"><a href="../../d1/d88/classNonlinearPlant.html#a2508c17912e23319eef2d8e573b29e14">NonlinearPlant::NonlinearPlant</a></div><div class="ttdeci">NonlinearPlant(double a, double b, double c, double alpha=0.01, double y0=0.0)</div><div class="ttdef"><b>Определения</b> <a href="#l00023">plant.cpp:23</a></div></div>
+<div class="ttc" id="aclassNonlinearPlant_html_a720d0b58cbc987d90a057989113858ab"><div class="ttname"><a href="../../d1/d88/classNonlinearPlant.html#a720d0b58cbc987d90a057989113858ab">NonlinearPlant::b</a></div><div class="ttdeci">double b</div><div class="ttdef"><b>Определения</b> <a href="../../d4/d22/plant_8h_source.html#l00066">plant.h:66</a></div></div>
+<div class="ttc" id="aclassNonlinearPlant_html_aa52a408abfa9e1836a64cc853e353651"><div class="ttname"><a href="../../d1/d88/classNonlinearPlant.html#aa52a408abfa9e1836a64cc853e353651">NonlinearPlant::alpha</a></div><div class="ttdeci">double alpha</div><div class="ttdef"><b>Определения</b> <a href="../../d4/d22/plant_8h_source.html#l00068">plant.h:68</a></div></div>
+<div class="ttc" id="aclassNonlinearPlant_html_aa6640e1f1e64cc6c2df3b7da13f322e9"><div class="ttname"><a href="../../d1/d88/classNonlinearPlant.html#aa6640e1f1e64cc6c2df3b7da13f322e9">NonlinearPlant::yk</a></div><div class="ttdeci">double yk</div><div class="ttdef"><b>Определения</b> <a href="../../d4/d22/plant_8h_source.html#l00069">plant.h:69</a></div></div>
+<div class="ttc" id="aclassNonlinearPlant_html_ab22713e76bbea0dc8814eeab13b30d57"><div class="ttname"><a href="../../d1/d88/classNonlinearPlant.html#ab22713e76bbea0dc8814eeab13b30d57">NonlinearPlant::reset</a></div><div class="ttdeci">void reset() override</div><div class="ttdoc">Сброс состояния модели.</div><div class="ttdef"><b>Определения</b> <a href="#l00034">plant.cpp:34</a></div></div>
+<div class="ttc" id="aclassNonlinearPlant_html_abae49e2ca5d0626d181bbe09a040709f"><div class="ttname"><a href="../../d1/d88/classNonlinearPlant.html#abae49e2ca5d0626d181bbe09a040709f">NonlinearPlant::c</a></div><div class="ttdeci">double c</div><div class="ttdef"><b>Определения</b> <a href="../../d4/d22/plant_8h_source.html#l00067">plant.h:67</a></div></div>
+<div class="ttc" id="aclassNonlinearPlant_html_ae853d45ce00e99eb4654a636b3c7f4c6"><div class="ttname"><a href="../../d1/d88/classNonlinearPlant.html#ae853d45ce00e99eb4654a636b3c7f4c6">NonlinearPlant::a</a></div><div class="ttdeci">double a</div><div class="ttdef"><b>Определения</b> <a href="../../d4/d22/plant_8h_source.html#l00065">plant.h:65</a></div></div>
+<div class="ttc" id="aclassNonlinearPlant_html_aff3c0e60a77e75ea4dd4e1011d1fa636"><div class="ttname"><a href="../../d1/d88/classNonlinearPlant.html#aff3c0e60a77e75ea4dd4e1011d1fa636">NonlinearPlant::step</a></div><div class="ttdeci">double step(double u) override</div><div class="ttdoc">Выполнить один шаг модели с управляющим воздействием u.</div><div class="ttdef"><b>Определения</b> <a href="#l00028">plant.cpp:28</a></div></div>
+<div class="ttc" id="aplant_8h_html"><div class="ttname"><a href="../../d4/d22/plant_8h.html">plant.h</a></div><div class="ttdoc">Модели дискретного объекта управления: линейная и простая нелинейная.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dc/db0/plant_8cpp.html">plant.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>
